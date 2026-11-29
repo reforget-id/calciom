@@ -1233,7 +1233,7 @@ pub fn direktmatch_zeile(heim: u32, gast: u32, kits: (u8, u8), minuten: u8, vl: 
 /// Quick start: FL27 waits at the side selection, so its window comes to the front once the next match is written.
 pub fn fenster_nach_vorne() {
     #[cfg(windows)]
-    { let _ = std::process::Command::new("powershell").args(["-NoProfile", "-Command", "(New-Object -ComObject WScript.Shell).AppActivate((Get-Process FL_2027).Id)"]).status(); } // roh
+    { let _ = std::process::Command::new("powershell").args(["-NoProfile", "-Command", "(New-Object -ComObject WScript.Shell).AppActivate((Get-Process FL_2026).Id)"]).status(); } // roh
     #[cfg(unix)]
     {
         // Hyprland first, then any X11 desktop; neither there: the player switches by hand
@@ -1378,7 +1378,7 @@ pub fn spiel_starten() -> Result<&'static str, String> {
             }
         };
         // the launcher brings up sider and the game together; if it fails, sider and the game directly
-        let start = g.join("FL 2027 start.exe");
+        let start = g.join("FL 2026 start.exe");
         if start.is_file() {
             match los(start) { Ok(()) => return Ok("FL27 startet über FL 2027 start.exe …"), Err(e) => log(&format!("Startprogramm: {e}, versuche sider.exe")) }
         }
