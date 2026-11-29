@@ -15,7 +15,7 @@ pub const PREFIX: &str = crate::id("/mnt/GAMES/sp-football-life-2026");
 pub const WELT_ROOT: &str = "_FL26MyWorld";
 pub const DIRECT_ROOT: &str = "CalcioM_DirectMatch";
 pub const LUTRIS_ID: u32 = 7;
-pub const EXE: &str = "FL_2027.exe";
+pub const EXE: &str = "FL_2026.exe";
 
 /// CalcioM's own data folder (log, chosen game folder): Windows %APPDATA%\calciom, else ~/.local/share/calciom;
 /// tests and previews use their CALCIOM_KARRIEREN folder.
