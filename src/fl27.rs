@@ -1441,7 +1441,7 @@ pub fn shortcuts_vdf(d: &[u8]) -> Vec<(u32, String, String, String)> {
 fn ist_fl27_verknuepfung(e: &(u32, String, String, String), slug: Option<&str>) -> bool {
     let n = e.1.to_ascii_lowercase();
     let ziel = format!("{} {}", e.2, e.3).to_ascii_lowercase();
-    e.0 != 0 && ((n.contains("football life") && (n.contains("27") || n.contains("2027"))) || ziel.contains(&EXE.to_ascii_lowercase())
+    e.0 != 0 && ((n.contains("football life") && (n.contains("26") || n.contains("2026"))) || ziel.contains(&EXE.to_ascii_lowercase())
         || ziel.contains(&format!("rungameid/{LUTRIS_ID}")) || slug.map_or(false, |s| ziel.contains(&format!("rungame/{s}"))))
 }
 /// FL27's Lutris slug: the file name of its games/*.yml without the trailing "-<number>".
