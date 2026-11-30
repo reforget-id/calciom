@@ -1248,8 +1248,8 @@ pub fn direktmatch_schreiben(s: &Path, zeile: &str) -> Result<(), String> { atom
 #[cfg(windows)]
 pub fn fl27_pid() -> Option<u32> {
     if testmodus() { return None; }
-    let pid = tasklist(&format!("IMAGENAME eq {EXE}")).into_iter().next()
-    log(&format!("PID : {pid}"))
+    let pid = tasklist(&format!("IMAGENAME eq {EXE}")).into_iter().next();
+    log(&format!("PID : {pid}"));
     pid
 }
 /// A Windows command without a console window popping up.
@@ -1259,8 +1259,8 @@ fn still(c: &mut std::process::Command) -> &mut std::process::Command { use std:
 #[cfg(windows)]
 fn tasklist(filter: &str) -> Vec<u32> {
     let tasks = still(std::process::Command::new("tasklist").args(["/FI", filter, "/FO", "CSV", "/NH"])).output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).lines().filter_map(|l| l.split("\",\"").nth(1)?.parse().ok()).collect()).unwrap_or_default()
-    log(&format!("Tasklist : {tasks}"))
+        .map(|o| String::from_utf8_lossy(&o.stdout).lines().filter_map(|l| l.split("\",\"").nth(1)?.parse().ok()).collect()).unwrap_or_default();
+    log(&format!("Tasklist : {tasks}"));
     tasks
 }
 #[cfg(windows)]
