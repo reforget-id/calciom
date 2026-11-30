@@ -1249,7 +1249,7 @@ pub fn direktmatch_schreiben(s: &Path, zeile: &str) -> Result<(), String> { atom
 pub fn fl27_pid() -> Option<u32> {
     if testmodus() { return None; }
     let pid = tasklist(&format!("IMAGENAME eq {EXE}")).into_iter().next();
-    log(&format!("PID : {:?}"), pid);
+    log(&format!("PID : {:?}", pid));
     pid
 }
 /// A Windows command without a console window popping up.
