@@ -10,8 +10,6 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-22.04
-            name: linux-x86_64
           - os: windows-latest
             name: windows-x86_64
     runs-on: ${{ matrix.os }}
