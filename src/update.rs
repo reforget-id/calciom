@@ -5,7 +5,7 @@ use std::sync::OnceLock;
 
 /// The version of this build, as tagged on GitHub.
 pub const VERSION: &str = concat!("v", env!("CARGO_PKG_VERSION"));
-const API: &str = "https://api.github.com/repos/FabianZettl/calciom/releases?per_page=1";
+const API: &str = "https://api.github.com/repos/reforget-id/calciom/releases?per_page=1";
 
 /// The newest release (tag, page) when it is newer than this build.
 pub static NEUER: OnceLock<Option<(String, String)>> = OnceLock::new();
@@ -18,7 +18,7 @@ pub fn pruefen() {
             let v: serde_json::Value = serde_json::from_slice(&o.stdout).ok()?;
             let e = v.get(0)?;
             let tag = e["tag_name"].as_str()?.to_string();
-            neuer(&tag, VERSION).then(|| (tag, e["html_url"].as_str().unwrap_or("https://github.com/FabianZettl/calciom/releases").to_string()))
+            neuer(&tag, VERSION).then(|| (tag, e["html_url"].as_str().unwrap_or("https://github.com/reforget-id/calciom/releases").to_string()))
         });
         let _ = NEUER.set(neu);
     });
