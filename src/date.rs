@@ -23,7 +23,7 @@ pub fn ymd(season: u32, day: u32) -> (i32, u32, u32) {
     (y, m, d)
 }
 /// 0 = Monday
-pub fn weekday(day: u32) -> usize { ((5 + day) % 7) as usize }
+pub fn weekday(day: u32) -> usize { ((1 + day) % 7) as usize }
 pub fn wd(day: u32) -> &'static str { wd_t()[weekday(day)] }
 pub fn wd_long(day: u32) -> &'static str { wd_long_t()[weekday(day)] }
 pub fn long(season: u32, day: u32) -> String {
