@@ -67,14 +67,14 @@ const NOTE_AUSGLEICH: f32 = 0.22;
 pub const RECOVERY_PER_DAY: f32 = 5.0;
 pub const OWN_GOAL: f32 = 0.04;
 // calendar (sim.json "calendar")
-pub const LEAGUE_START: u32 = 45;
-pub const LEAGUE_END: u32 = 332;
+pub const LEAGUE_START: u32 = 14;
+pub const LEAGUE_END: u32 = 301;
 /// Day 0 is 1 August. The summer window runs 1 July–31 August (Fabian 24.11.: it opens on 1 July, England and most of
 /// Europe): its July part lies at the end of the season before and ends "on day 395" (31 August of the next season),
 /// its August part is the season's first days. Winter 1–31 January.
-pub const WINDOWS: [(u32, u32); 2] = [(0, 61), (184, 214)];
-pub const INTL_BREAKS: [(u32, u32); 4] = [(66, 72), (101, 107), (136, 142), (269, 275)];
-pub const WINTER_BREAK: (u32, u32) = (170, 183);
+pub const WINDOWS: [(u32, u32); 3] = [(0, 30), (153, 183), (334, 395)];
+pub const INTL_BREAKS: [(u32, u32); 4] = [(35, 41), (70, 76), (105, 111), (238, 244)];
+pub const WINTER_BREAK: (u32, u32) = (139, 152);
 
 pub fn scorer_weight(pos: &str) -> f32 {
     match pos {
@@ -905,7 +905,7 @@ impl World {
             name, key, teams, fixtures: vec![], level: 68.0, deduct: vec![],
         }).collect();
         let next_id = players.iter().map(|p| p.id).max().unwrap_or(0) + 1;
-        let mut w = World { fifa_echt: false, belastung_aus: 0, echter_plan: None, amateure: vec![], profil_cache: vec![], titelverteidiger: Default::default(), ki_ausgaben: Default::default(), eigen: Default::default(), gesichter: Default::default(), taktik_faktor: None, noten_woche: vec![], noten_monat: vec![], berichte: vec![], sommerfenster_aus: None, leagues, clubs, players, season: 0, day: 0, rng, source, next_id, cups: vec![], titles: vec![], coef: vec![], club_coef: vec![], cup_money: vec![], neutral: false, pokal_spiel: None, entscheid: vec![], planen: None, ko_runde_nr: 0, db_cups: vec![], db_euro: None, ko_vorgabe: None, cids: Default::default(), zweite: vec![], koops: vec![], farm_an: false, wechsel: vec![], team_stand: vec![], abloese: Default::default(), trainer_an: false, gleichstand_einfach: false, nicht_gemeldet: Default::default(), ohne_meldung: false, trainer_pool: vec![], ligaregeln: crate::ligaregeln::eingebaut(), teamgeist_eigen: None, nationalteams: vec![], nat_punkte: Default::default(), turniere: vec![], turnier_lose: vec![], nl: vec![], nl_saison: 0, archiv: vec![], vstat: vec![], vstat_vor: vec![], turnier_tore: Default::default() };
+        let mut w = World { fifa_echt: false, belastung_aus: 0, echter_plan: None, amateure: vec![], profil_cache: vec![], titelverteidiger: Default::default(), ki_ausgaben: Default::default(), eigen: Default::default(), gesichter: Default::default(), taktik_faktor: None, noten_woche: vec![], noten_monat: vec![], berichte: vec![], sommerfenster_aus: None, leagues, clubs, players, season: 0, day: 334, rng, source, next_id, cups: vec![], titles: vec![], coef: vec![], club_coef: vec![], cup_money: vec![], neutral: false, pokal_spiel: None, entscheid: vec![], planen: None, ko_runde_nr: 0, db_cups: vec![], db_euro: None, ko_vorgabe: None, cids: Default::default(), zweite: vec![], koops: vec![], farm_an: false, wechsel: vec![], team_stand: vec![], abloese: Default::default(), trainer_an: false, gleichstand_einfach: false, nicht_gemeldet: Default::default(), ohne_meldung: false, trainer_pool: vec![], ligaregeln: crate::ligaregeln::eingebaut(), teamgeist_eigen: None, nationalteams: vec![], nat_punkte: Default::default(), turniere: vec![], turnier_lose: vec![], nl: vec![], nl_saison: 0, archiv: vec![], vstat: vec![], vstat_vor: vec![], turnier_tore: Default::default() };
         w.ueber_ergaenzen();
         w.init_economy();
         w.kuerzel_eindeutig();
