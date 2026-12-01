@@ -67,14 +67,14 @@ const NOTE_AUSGLEICH: f32 = 0.22;
 pub const RECOVERY_PER_DAY: f32 = 5.0;
 pub const OWN_GOAL: f32 = 0.04;
 // calendar (sim.json "calendar")
-pub const LEAGUE_START: u32 = 14;
-pub const LEAGUE_END: u32 = 301;
+pub const LEAGUE_START: u32 = 45;
+pub const LEAGUE_END: u32 = 332;
 /// Day 0 is 1 August. The summer window runs 1 July–31 August (Fabian 24.11.: it opens on 1 July, England and most of
 /// Europe): its July part lies at the end of the season before and ends "on day 395" (31 August of the next season),
 /// its August part is the season's first days. Winter 1–31 January.
-pub const WINDOWS: [(u32, u32); 3] = [(0, 30), (153, 183), (334, 395)];
-pub const INTL_BREAKS: [(u32, u32); 4] = [(35, 41), (70, 76), (105, 111), (238, 244)];
-pub const WINTER_BREAK: (u32, u32) = (139, 152);
+pub const WINDOWS: [(u32, u32); 2] = [(0, 61), (184, 214)];
+pub const INTL_BREAKS: [(u32, u32); 4] = [(66, 72), (101, 107), (136, 142), (269, 275)];
+pub const WINTER_BREAK: (u32, u32) = (170, 183);
 
 pub fn scorer_weight(pos: &str) -> f32 {
     match pos {

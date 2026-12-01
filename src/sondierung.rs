@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 pub const KATEGORIEN: [&str; 6] = [crate::id("frei"), crate::id("klausel"), crate::id("unverkaeuflich"), crate::id("hohe_abloese"), crate::id("verkaeuflich"), crate::id("leihe")];
 pub const HALTUNGEN: [&str; 4] = [crate::id("kein"), crate::id("zoegernd"), crate::id("offen"), crate::id("gross")];
 const STIMMUNG: [f32; 4] = [-10.0, 0.0, 5.0, 10.0];
-const MAX_TAGE: u32 = 8;
+const MAX_TAGE: u32 = 5;
 
 #[derive(Serialize, Deserialize, Clone, Default, Debug)]
 #[serde(default)]
