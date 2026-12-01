@@ -16,7 +16,7 @@ pub const PREFIX: &str = crate::id("/mnt/GAMES/sp-football-life-2027");
 const PREFIX_ALT: &str = crate::id("/mnt/GAMES/sp-football-life-2026");
 pub const WELT_ROOT: &str = "_FL26MyWorld";
 pub const DIRECT_ROOT: &str = "CalcioM_DirectMatch";
-pub const EXE: &str = "FL_2027.exe";
+pub const EXE: &str = "FL_2026.exe";
 
 /// CalcioM's own data folder (log, chosen game folder): Windows %APPDATA%\calciom, else ~/.local/share/calciom;
 /// tests and previews use their CALCIOM_KARRIEREN folder.
@@ -1323,7 +1323,7 @@ pub fn direktmatch_zeile(heim: u32, gast: u32, kits: (u8, u8), minuten: u8, vl: 
 /// Quick start: FL27 waits at the side selection, so its window comes to the front once the next match is written.
 pub fn fenster_nach_vorne() {
     #[cfg(windows)]
-    { let _ = std::process::Command::new("powershell").args(["-NoProfile", "-Command", "(New-Object -ComObject WScript.Shell).AppActivate((Get-Process FL_2027).Id)"]).status(); } // roh
+    { let _ = std::process::Command::new("powershell").args(["-NoProfile", "-Command", "(New-Object -ComObject WScript.Shell).AppActivate((Get-Process FL_2026).Id)"]).status(); } // roh
     #[cfg(unix)]
     {
         // Hyprland first, then any X11 desktop; neither there: the player switches by hand
@@ -1468,7 +1468,7 @@ pub fn spiel_starten() -> Result<&'static str, String> {
             }
         };
         // the launcher brings up sider and the game together; if it fails, sider and the game directly
-        let start = g.join("FL 2027 start.exe");
+        let start = g.join("FL 2026 start.exe");
         if start.is_file() {
             match los(start) { Ok(()) => return Ok("FL27 startet über FL 2027 start.exe …"), Err(e) => log(&format!("Startprogramm: {e}, versuche sider.exe")) }
         }
@@ -1555,7 +1555,7 @@ pub fn shortcuts_vdf(d: &[u8]) -> Vec<(u32, String, String, String)> {
 fn ist_fl27_verknuepfung(e: &(u32, String, String, String), slug: Option<&str>) -> bool {
     let n = e.1.to_ascii_lowercase();
     let ziel = format!("{} {}", e.2, e.3).to_ascii_lowercase();
-    e.0 != 0 && ((n.contains("football life") && (n.contains("27") || n.contains("2027"))) || ziel.contains(&EXE.to_ascii_lowercase())
+    e.0 != 0 && ((n.contains("football life") && (n.contains("26") || n.contains("2026"))) || ziel.contains(&EXE.to_ascii_lowercase())
         || slug.map_or(false, |s| ziel.split("rungame/").skip(1).any(|r| r.split(|c: char| !(c.is_ascii_alphanumeric() || c == '-' || c == '_')).next() == Some(s))))
 }
 /// FL27's Lutris slug: the file name of its games/*.yml without the trailing "-<number>".
