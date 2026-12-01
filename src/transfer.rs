@@ -21,7 +21,7 @@ pub const MED_DECKEL: f32 = 0.7;
 pub const MED_NACHLASS_CHANCE: f32 = 0.62;
 pub const STREIK_AB: f32 = 60.0;
 /// Days until a protest can grow again.
-pub const STREIK_PAUSE: u32 = 14;
+pub const STREIK_PAUSE: u32 = 7;
 /// Influence on the dressing room by role (drama.py EINFLUSS).
 pub const EINFLUSS: [f32; 7] = [100.0, 85.0, 75.0, 45.0, 25.0, 10.0, 5.0];
 /// Loans (§9): fee 15 % of the market value, the borrowing club pays 70 % of the wage.
