@@ -27,7 +27,7 @@ punkte_remis = 1
 wechsel = 5
 wechsel_verlaengerung = 1
 wechselfenster = 3
-bank = 9
+bank = 12
 # Reihenfolge bei Punktgleichheit, je Liga als gleichstand änderbar: diff (Tordifferenz), tore, siege, direkt_punkte, direkt_diff, direkt_tore.
 # Der direkte Vergleich zählt erst, wenn alle Spiele der punktgleichen Vereine untereinander gespielt sind.
 # Quelle je Liga: Wikipedia-Saisonartikel 2025/26 (Regeln der Tabelle), 30.11.2026. Entscheidungsspiele, Auswärtstore und Fair Play sind nicht gebaut.
