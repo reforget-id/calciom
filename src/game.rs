@@ -803,7 +803,7 @@ impl Career {
         // real potentials, wages, values, contracts and loans, once per career (tests keep the world's own values)
         let sofifa = if cfg!(test) || !world.players.iter().any(|p| p.db) { None } else { crate::sofifa::laden_aus(&crate::sofifa::ordner()).map(|(q, r)| world.sofifa_uebernehmen(&q, &r)) };
         let name = world.clubs[own].name.clone();
-        let save_name = format!("CalcioM{}01", name.chars().filter(|c| c.is_alphanumeric()).take(16).collect::<String>());
+        let save_name = format!("CalcioM_{}_01", name.chars().filter(|c| c.is_alphanumeric()).take(16).collect::<String>());
         let rev = world.revenue(own);
         let big: Vec<usize> = world.leagues.iter().enumerate().filter(|(_, l)| ["ENGLAND_D1_LEAGUE", "SPAIN_D1_LEAGUE", "GERMANY_D1_LEAGUE", "ITALY_D1_LEAGUE", "FRANCE_D1_LEAGUE", "PORTUGAL_D1_LEAGUE"].contains(&l.key.as_str())).map(|(i, _)| i).collect();
         let own_league = world.clubs[own].league;
