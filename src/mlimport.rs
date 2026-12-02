@@ -555,7 +555,6 @@ pub fn aufbauen(st: &MlStand, welt: &Path) -> Result<Career, String> {
         }
         c.world.cup_day(d, usize::MAX);
     }
-    c.world.season += 1;
     c.world.day = tag;
     c.auto_lineup();
     Ok(c)

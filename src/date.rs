@@ -1,6 +1,6 @@
 // Game calendar. Like the original FL world (pesm/fl/sim/kalender.py, sim.json "calendar"): a season has
 // 365 days, day 0 is 1 August and counts as a Saturday (weekday0 = 5). `abs` = season * 365 + day.
-pub const START_YEAR: i32 = 2024;
+pub const START_YEAR: i32 = 2025;
 pub const SEASON_DAYS: u32 = 365;
 fn wd_t() -> [&'static str; 7] { [crate::inhalt::t("kalender.wt.0"), crate::inhalt::t("kalender.wt.1"), crate::inhalt::t("kalender.wt.2"), crate::inhalt::t("kalender.wt.3"), crate::inhalt::t("kalender.wt.4"), crate::inhalt::t("kalender.wt.5"), crate::inhalt::t("kalender.wt.6")] }
 fn wd_long_t() -> [&'static str; 7] { [crate::inhalt::t("training.tag.0"), crate::inhalt::t("training.tag.1"), crate::inhalt::t("training.tag.2"), crate::inhalt::t("training.tag.3"), crate::inhalt::t("training.tag.4"), crate::inhalt::t("training.tag.5"), crate::inhalt::t("training.tag.6")] }
@@ -10,8 +10,8 @@ const MLEN: [u32; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 /// (year, month 1-12, day 1-31) of a season day; shortcut: no 29 Feb (seasons are 365 days, as in the original).
 pub fn ymd(season: u32, day: u32) -> (i32, u32, u32) {
     let mut y = START_YEAR + season as i32;
-    let (mut m, mut d) = (8u32, 1u32);
-    let mut left = day;
+    let (mut m, mut d) = (7u32, 1u32);
+    let mut left = if (day as i32) < 0 { 0 } else { day + 31 };
     loop {
         let rest = MLEN[m as usize - 1] - d + 1;
         if left < rest { d += left; break; }
